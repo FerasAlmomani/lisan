@@ -38,7 +38,7 @@ export function createChess(root, { onStatus } = {}) {
 
   root.classList.add('chess');
   root.innerHTML = `
-    <div class="chess-board" role="grid" aria-label="Chess puzzle board"></div>
+    <div class="chess-board" role="group" aria-label="Chess puzzle board"></div>
     <div class="chess-meta">
       <p class="chess-title"></p>
       <p class="chess-status" aria-live="polite"></p>
@@ -54,7 +54,7 @@ export function createChess(root, { onStatus } = {}) {
     for (let c = 0; c < 8; c++) {
       const d = document.createElement('div');
       d.className = `sq ${(r + c) % 2 ? 'dark' : 'light'}`;
-      d.setAttribute('role', 'gridcell');
+      d.setAttribute('role', 'img');
       grid.appendChild(d);
       cells.push(d);
     }
