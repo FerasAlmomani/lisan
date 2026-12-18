@@ -3,6 +3,8 @@
 #include <NimBLEDevice.h>
 #include <NimBLEHIDDevice.h>
 
+#include <algorithm>
+
 namespace {
 
 constexpr uint8_t REPORT_KEYBOARD = 1;
@@ -69,7 +71,7 @@ class CommandCallbacks : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic* c, NimBLEConnInfo&) override {
     const NimBLEAttValue v = c->getValue();
     portENTER_CRITICAL(&cmdMux);
-    const size_t n = min(v.length(), sizeof(cmdBuf) - 1);
+    const size_t n = std::min<size_t>(v.length(), sizeof(cmdBuf) - 1);
     memcpy(cmdBuf, v.data(), n);
     cmdBuf[n] = '\0';
     cmdPending = true;
