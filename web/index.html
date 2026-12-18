@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lisan · Tongue-controlled BLE assistive controller (INJAZ × MIT workshop prototype)</title>
+    <meta name="description" content="Lisan is a mouthpiece with four tongue-activated pads that works as a Bluetooth mouse and keyboard. Built by Feras Almomani and team at the INJAZ × MIT workshop in Amman (2025), where it won a chess.com game played only with the mouth. Open-source ESP32 firmware, web simulator and hardware docs." />
+    <link rel="canonical" href="https://ferasalmomani.github.io/lisan/" />
+    <meta name="author" content="Feras Almomani" />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lisan" />
+    <meta property="og:title" content="Lisan · Tongue-controlled BLE assistive controller" />
+    <meta property="og:description" content="A mouthpiece with four tongue pads that works as a Bluetooth mouse and keyboard. Built at the INJAZ × MIT workshop, Amman 2025. Open source." />
+    <meta property="og:url" content="https://ferasalmomani.github.io/lisan/" />
+    <meta property="og:image" content="https://ferasalmomani.github.io/lisan/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Lisan prototype: a 3D-printed mouthpiece wired to an ESP32, in front of a laptop showing a won chess.com game." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lisan · Tongue-controlled BLE assistive controller" />
+    <meta name="twitter:description" content="A mouthpiece with four tongue pads that works as a Bluetooth mouse and keyboard. Built at the INJAZ × MIT workshop, Amman 2025." />
+    <meta name="twitter:image" content="https://ferasalmomani.github.io/lisan/og.jpg" />
+    <meta name="twitter:image:alt" content="The Lisan prototype wired to an ESP32 in front of a won chess.com game." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://ferasalmomani.github.io/portfolio/#person",
+            "name": "Feras Almomani",
+            "url": "https://ferasalmomani.github.io/portfolio/",
+            "sameAs": ["https://github.com/FerasAlmomani", "https://www.linkedin.com/in/feras-almomani"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ferasalmomani.github.io/lisan/#abdullah",
+            "name": "Abdullah Hussam Al Bukhari"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://ferasalmomani.github.io/lisan/#webpage",
+            "url": "https://ferasalmomani.github.io/lisan/",
+            "name": "Lisan · Tongue-controlled BLE assistive controller",
+            "inLanguage": "en",
+            "about": { "@id": "https://ferasalmomani.github.io/lisan/#project" },
+            "author": { "@id": "https://ferasalmomani.github.io/portfolio/#person" },
+            "primaryImageOfPage": "https://ferasalmomani.github.io/lisan/img/prototype-chess-1200.webp"
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://ferasalmomani.github.io/lisan/#project",
+            "name": "Lisan",
+            "alternateName": "لسان",
+            "description": "An IoT assistive device that allows Bluetooth Low Energy control of a computer using the tongue. A 3D-printed dental mouthpiece carries four tongue-activated pads wired to an ESP32, which acts as a BLE HID mouse and keyboard. Prototype designed and built during the INJAZ × MIT workshop (2025).",
+            "dateCreated": "2025",
+            "creator": [
+              { "@id": "https://ferasalmomani.github.io/portfolio/#person" },
+              { "@id": "https://ferasalmomani.github.io/lisan/#abdullah" }
+            ],
+            "image": "https://ferasalmomani.github.io/lisan/img/prototype-chess-1200.webp",
+            "keywords": "assistive technology, tongue control, BLE HID, ESP32, wearable, accessibility",
+            "recordedAt": { "@id": "https://ferasalmomani.github.io/lisan/#programme" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://ferasalmomani.github.io/lisan/#code",
+            "name": "Lisan firmware and companion app",
+            "description": "Open-source rebuild of the Lisan firmware (ESP32, PlatformIO, NimBLE HID mouse and keyboard) and a Vite web companion app with Web Serial and Web Bluetooth pad visualiser, calibration wizard, gesture tester and simulator.",
+            "codeRepository": "https://github.com/FerasAlmomani/lisan",
+            "programmingLanguage": ["C++", "JavaScript"],
+            "runtimePlatform": ["ESP32 Arduino", "Web browser"],
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": "https://ferasalmomani.github.io/portfolio/#person" },
+            "isBasedOn": { "@id": "https://ferasalmomani.github.io/lisan/#project" }
+          },
+          {
+            "@type": "EducationalOccupationalProgram",
+            "@id": "https://ferasalmomani.github.io/lisan/#programme",
+            "name": "Bridging Cultural Exchange through Education",
+            "description": "Programme by INJAZ and mySTARTUP in partnership with MIT (MIT Arab World), the Makerspace, Destination Imagination and the U.S. Embassy in Jordan: live classes by MIT professionals on IoT, AI and PCB design, a 10-day technical workshop designing wearable technology prototypes, and a two-day entrepreneurship workshop.",
+            "startDate": "2024-12",
+            "endDate": "2025-02",
+            "educationalProgramMode": "onsite",
+            "provider": [
+              { "@type": "Organization", "name": "INJAZ" },
+              { "@type": "Organization", "name": "mySTARTUP" }
+            ],
+            "location": { "@type": "Place", "name": "Amman", "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" } }
+          },
+          {
+            "@type": "Event",
+            "@id": "https://ferasalmomani.github.io/lisan/#workshop",
+            "name": "INJAZ × MIT wearable technology workshop",
+            "startDate": "2024-12",
+            "endDate": "2025-02",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "location": { "@type": "Place", "name": "Amman, Jordan", "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" } },
+            "organizer": [
+              { "@type": "Organization", "name": "INJAZ" },
+              { "@type": "Organization", "name": "mySTARTUP" }
+            ],
+            "attendee": { "@id": "https://ferasalmomani.github.io/portfolio/#person" },
+            "superEvent": { "@id": "https://ferasalmomani.github.io/lisan/#programme" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="brand" href="./" aria-label="Lisan home"><span class="ar" lang="ar">لسان</span><span>Lisan</span></a>
+      <nav aria-label="Sections">
+        <a href="#story">Story</a>
+        <a href="#how">How it works</a>
+        <a href="#try">Simulator</a>
+        <a href="#team">Team</a>
+        <a href="https://github.com/FerasAlmomani/lisan">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-text">
+          <p class="kicker mono">INJAZ × MIT workshop prototype · Amman, 2025</p>
+          <h1 id="title">Lisan <span class="ar" lang="ar">لسان</span></h1>
+          <p class="tagline">Tongue-controlled BLE assistive controller</p>
+          <p class="lede">
+            A mouthpiece with four tongue-activated pads that a computer sees as an ordinary Bluetooth mouse and keyboard.
+            We built it in ten days during the INJAZ × MIT technical workshop. To prove it worked, I played a game of chess
+            on chess.com using only my mouth, and won.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#try">Try the simulator</a>
+            <a class="btn ghost" href="https://github.com/FerasAlmomani/lisan">Source on GitHub</a>
+          </div>
+          <p class="honest">
+            Prototype designed and built by our team during the INJAZ × MIT workshop (2025); this repository is an
+            open-source rebuild of the firmware and companion app.
+          </p>
+        </div>
+        <figure class="hero-fig">
+          <img
+            src="/img/prototype-chess-800.webp"
+            srcset="/img/prototype-chess-480.webp 480w, /img/prototype-chess-800.webp 800w, /img/prototype-chess-1200.webp 1200w"
+            sizes="(max-width: 860px) 92vw, 42vw"
+            width="1200"
+            height="1600"
+            alt="The prototype on a workbench: a grey 3D-printed dental mouthpiece with four rainbow jumper leads running to an ESP32 on a yellow expansion board. Behind it a MacBook shows a won chess.com game."
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption><span class="mono">Fig. 1</span> The workshop prototype. 3D-printed dental mouthpiece, four sensor leads, ESP32 on an expansion board. On screen: the game it won.</figcaption>
+        </figure>
+      </section>
+
+      <section class="band" id="story" aria-labelledby="story-h">
+        <div class="col-label mono">01 · The problem</div>
+        <div class="col-body">
+          <h2 id="story-h">Computers assume you have hands.</h2>
+          <p>
+            Almost every way into a computer, from the mouse and the trackpad to the touchscreen and the keyboard, assumes
+            steady, precise hands. For people with limited hand mobility that assumption locks them out of work, study and
+            play. Eye trackers and head mice exist, but they are expensive, need calibration rigs or a clear view of the face.
+          </p>
+          <p>
+            The tongue is an underrated input. It is fast, it is precise, and it is hidden. So we asked a simple question
+            in the workshop: <em>could a retainer-sized device turn small tongue movements into a mouse and keyboard that
+            work with any laptop, with no driver and no app?</em>
+          </p>
+          <blockquote class="pull">
+            <p>The test we set ourselves: finish a real game on chess.com without touching the laptop.</p>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="band" id="how" aria-labelledby="how-h">
+        <div class="col-label mono">02 · How it works</div>
+        <div class="col-body">
+          <h2 id="how-h">Four pads, three gestures, one Bluetooth link.</h2>
+          <ol class="flow">
+            <li>
+              <h3>Sense</h3>
+              <p>
+                Four pads sit on the tongue side of a 3D-printed mouthpiece: front, back, left and right. Each is wired to a
+                capacitive touch pin on an ESP32. At power-up the firmware measures each pad at rest, sets a threshold from
+                the baseline and the noise, then debounces and slowly tracks drift as saliva and temperature change.
+              </p>
+            </li>
+            <li>
+              <h3>Interpret</h3>
+              <p>
+                Pressing a single pad points in a direction. Pressing the tongue flat across both side pads is the action
+                key. Holding it clicks, a quick double tap right-clicks, and a long press switches mode. A single tap does
+                nothing on purpose, so talking and swallowing do not click anything.
+              </p>
+            </li>
+            <li>
+              <h3>Act</h3>
+              <p>
+                The ESP32 pairs as a standard Bluetooth Low Energy HID mouse and keyboard. Laptops, tablets and phones
+                accept it like any wireless mouse. No driver, no companion software required.
+              </p>
+            </li>
+          </ol>
+
+          <div class="table-wrap">
+            <table class="gestures">
+              <caption>What each gesture does in each mode</caption>
+              <thead>
+                <tr><th scope="col">Gesture</th><th scope="col">Mouse</th><th scope="col">Arrows</th><th scope="col">Chess</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Press a pad</th><td>Move the pointer, accelerating while held</td><td>Arrow key, auto-repeats</td><td>Arrow key, one square per press</td></tr>
+                <tr><th scope="row">Flat press, hold</th><td>Left click</td><td>Space</td><td>Enter (pick up / drop)</td></tr>
+                <tr><th scope="row">Flat press, double tap</th><td>Right click</td><td>Enter</td><td>Escape (cancel)</td></tr>
+                <tr><th scope="row">Flat press, long (1.5 s)</th><td colspan="3">Switch to the next mode</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="wiring">
+            <img src="/img/wiring.svg" width="960" height="560" loading="lazy" decoding="async" alt="Wiring diagram: Up pad to GPIO4, Down to GPIO27, Left to GPIO33, Right to GPIO32 on an ESP32 DevKit, powered over USB, with BLE HID out to the computer." />
+            <figcaption><span class="mono">Fig. 2</span> Wiring for the open-source rebuild. Touch pins need no extra components; a force-sensing resistor option is documented in the repo.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band try" id="try" aria-labelledby="try-h">
+        <div class="col-label mono">03 · Try it</div>
+        <div class="col-body">
+          <h2 id="try-h">The simulator runs the same gesture code as the firmware.</h2>
+          <p>
+            No mouthpiece needed. Press and hold the pads, or click the simulator and use the <kbd>arrow keys</kbd>;
+            <kbd>Space</kbd> is the flat press. Hold it for half a second to pick up a piece, move, hold again to drop.
+            Find the mate in one.
+          </p>
+          <div id="sim" class="sim-slot" aria-label="Interactive simulator">
+            <p class="sim-fallback">Loading the simulator… It needs JavaScript. You can also open the <a href="app/">full companion app</a>.</p>
+          </div>
+          <p class="more"><a href="app/">Open the full companion app</a> for the live pad visualiser over USB or Bluetooth, the calibration wizard, the gesture tester and a timed target trainer.</p>
+        </div>
+      </section>
+
+      <section class="band" id="build" aria-labelledby="build-h">
+        <div class="col-label mono">04 · The build</div>
+        <div class="col-body">
+          <h2 id="build-h">Ten days in a makerspace.</h2>
+          <p>
+            The programme opened with live classes from MIT professionals on IoT, AI and PCB design, then moved into a
+            10-day technical workshop where each team designed a wearable technology prototype. Ours went from idea to a
+            working chess game: a dental mould 3D-printed as the base of the mouthpiece, sensor leads routed to the tongue
+            side, and an ESP32 dev board on a breakout board doing the sensing and the Bluetooth.
+          </p>
+          <div class="gallery">
+            <figure class="g-detail">
+              <img src="/img/prototype-detail-640.webp" width="640" height="640" loading="lazy" decoding="async" sizes="(max-width: 860px) 92vw, 30vw" alt="Close-up of the mouthpiece: four jumper leads plugged into the 3D-printed dental mould, a rainbow ribbon cable running to the ESP32 board." />
+              <figcaption>The mouthpiece and the ESP32. Four leads, one per pad.</figcaption>
+            </figure>
+            <figure class="g-team">
+              <img src="/img/team-work.webp" srcset="/img/team-work-420.webp 420w, /img/team-work.webp 700w" sizes="(max-width: 860px) 92vw, 36vw" width="700" height="525" loading="lazy" decoding="async" alt="Participants working at a table with printed worksheets during the programme, programme banners in the background." />
+              <figcaption>Working sessions during the programme.</figcaption>
+            </figure>
+            <figure class="g-p1">
+              <img src="/img/workshop-1.webp" width="394" height="700" loading="lazy" decoding="async" sizes="(max-width: 860px) 45vw, 18vw" alt="Feras Almomani giving a thumbs up in front of the programme backdrop with MIT Arab World, Destination Imagination, INJAZ and U.S. Embassy logos." />
+              <figcaption>Feras at the programme backdrop.</figcaption>
+            </figure>
+            <figure class="g-p2">
+              <img src="/img/workshop-2.webp" width="394" height="700" loading="lazy" decoding="async" sizes="(max-width: 860px) 45vw, 18vw" alt="Feras Almomani pointing at the INJAZ and mySTARTUP backdrop next to a Bridging Culture Exchange through Education banner." />
+              <figcaption>Bridging Cultural Exchange through Education.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="team" aria-labelledby="team-h">
+        <div class="col-label mono">05 · Team</div>
+        <div class="col-body">
+          <h2 id="team-h">Built by a workshop team.</h2>
+          <ul class="people">
+            <li>
+              <strong><a href="https://ferasalmomani.github.io/portfolio/">Feras Almomani</a></strong>
+              <span>Team member. Accepted as one of the top Jordanian students in the programme. Wrote this open-source rebuild.</span>
+              <span class="links mono"><a href="https://github.com/FerasAlmomani">GitHub</a> · <a href="https://www.linkedin.com/in/feras-almomani">LinkedIn</a> · <a href="https://ferasalmomani.github.io/portfolio/">Portfolio</a></span>
+            </li>
+            <li>
+              <strong>Abdullah Hussam Al Bukhari</strong>
+              <span>Team member.</span>
+            </li>
+            <li>
+              <strong>and team</strong>
+              <span>The prototype was a team effort during the workshop.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band" id="programme" aria-labelledby="prog-h">
+        <div class="col-label mono">06 · Programme</div>
+        <div class="col-body">
+          <h2 id="prog-h">Bridging Cultural Exchange through Education</h2>
+          <dl class="facts">
+            <div><dt>Organisers</dt><dd>INJAZ and mySTARTUP</dd></div>
+            <div><dt>In partnership with</dt><dd>MIT (MIT Arab World), the Makerspace, Destination Imagination and the U.S. Embassy in Jordan</dd></div>
+            <div><dt>When</dt><dd>December 2024 to February 2025</dd></div>
+            <div><dt>Where</dt><dd>Amman, Jordan, on-site</dd></div>
+            <div><dt>Format</dt><dd>Live classes by MIT professionals on IoT, AI and PCB design; a 10-day technical workshop designing wearable technology prototypes; a two-day entrepreneurship workshop</dd></div>
+            <div><dt>Certificate</dt><dd>Certificate of Participation, dated 1 March 2025</dd></div>
+          </dl>
+          <figure class="cert">
+            <a href="img/certificate-1600.webp">
+              <img src="/img/certificate-800.webp" srcset="/img/certificate-800.webp 800w, /img/certificate-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 60vw" width="1600" height="900" loading="lazy" decoding="async" alt="Certificate of Participation from INJAZ to Feras Mohammad Almomani for participating in Bridging Cultural Exchange through Education, dated in Amman, Jordan, 1 March 2025." />
+            </a>
+            <figcaption><span class="mono">Fig. 3</span> Certificate of Participation, 1 March 2025.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" id="source" aria-labelledby="src-h">
+        <div class="col-label mono">07 · Open source</div>
+        <div class="col-body">
+          <h2 id="src-h">Rebuild it.</h2>
+          <p>
+            The original workshop firmware is not available, so the repository is a clean, documented rebuild under the MIT
+            licence: ESP32 firmware, the web companion app and the hardware notes.
+          </p>
+          <ul class="repo">
+            <li><a href="https://github.com/FerasAlmomani/lisan/tree/main/firmware"><span class="mono">firmware/</span></a> ESP32 + PlatformIO. Touch pads with auto-calibration, gesture engine, NimBLE HID mouse and keyboard, serial debug, one config header.</li>
+            <li><a href="https://github.com/FerasAlmomani/lisan/tree/main/web"><span class="mono">web/</span></a> This site and the companion app. Vite and plain JavaScript, Web Serial and Web Bluetooth.</li>
+            <li><a href="https://github.com/FerasAlmomani/lisan/tree/main/hardware"><span class="mono">hardware/</span></a> Wiring, bill of materials, how the mouthpiece was made, hygiene and safety notes.</li>
+          </ul>
+<pre class="code mono"><code>git clone https://github.com/FerasAlmomani/lisan
+cd lisan/firmware &amp;&amp; pio run -t upload   # flash the ESP32
+cd ../web &amp;&amp; npm install &amp;&amp; npm run dev  # site + companion app</code></pre>
+          <p class="note">
+            Lisan is a student prototype and an open-source experiment. It is not a medical device, it has not been
+            clinically tested, and nothing here is medical advice. Read the
+            <a href="https://github.com/FerasAlmomani/lisan/blob/main/hardware/README.md#safety">safety notes</a> before putting anything in your mouth.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Prototype designed and built by our team during the INJAZ × MIT workshop (2025); this repository is an
+        open-source rebuild of the firmware and companion app.
+      </p>
+      <p class="mono">
+        <a href="https://github.com/FerasAlmomani/lisan">github.com/FerasAlmomani/lisan</a> ·
+        <a href="https://ferasalmomani.github.io/portfolio/">Feras Almomani</a> · MIT licence
+      </p>
+    </footer>
+
+    <script type="module" src="/src/landing.js"></script>
+  </body>
+</html>

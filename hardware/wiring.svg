@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-labelledby="t d">
+  <title id="t">Lisan wiring diagram</title>
+  <desc id="d">Four tongue pads on the mouthpiece connect directly to ESP32 capacitive touch pins: Up to GPIO4 (T0), Down to GPIO27 (T7), Left to GPIO33 (T8), Right to GPIO32 (T9). The ESP32 is powered over USB and talks to the computer over Bluetooth Low Energy as a HID mouse and keyboard.</desc>
+  <rect width="960" height="560" fill="#f3efe6"/>
+
+  <!-- Mouthpiece, front teeth at top -->
+  <text x="190" y="48" text-anchor="middle" font-size="13" fill="#4f4a3f" letter-spacing="1">MOUTHPIECE · TOP VIEW</text>
+  <path d="M80 420 C65 290 80 130 190 100 C300 130 315 290 300 420" fill="none" stroke="#3a362e" stroke-width="16" stroke-dasharray="16 4"/>
+  <path d="M112 412 C100 300 118 182 190 160 C262 182 280 300 268 412" fill="#ebe5d7" stroke="#d5cdbb" stroke-width="2"/>
+
+  <!-- Wires: drawn first so pads sit on top. All leads leave the mouth at the front. -->
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M190 178 C190 120 250 70 360 70 C470 70 520 150 640 150" stroke="#d9442b"/>
+    <path d="M190 327 C212 312 214 250 214 222 C214 140 300 90 380 90 C480 90 520 190 640 190" stroke="#e2a21b"/>
+    <path d="M132 238 C132 150 170 60 330 50 C470 45 520 230 640 230" stroke="#2f6b45"/>
+    <path d="M248 240 C262 170 300 110 400 110 C500 110 520 270 640 270" stroke="#2c5fa8"/>
+  </g>
+
+  <g font-size="12" fill="#17150f" text-anchor="middle" dominant-baseline="central">
+    <ellipse cx="190" cy="194" rx="30" ry="17" fill="#fbf9f4" stroke="#b93a22" stroke-width="3"/>
+    <text x="190" y="194">UP</text>
+    <ellipse cx="190" cy="344" rx="32" ry="17" fill="#fbf9f4" stroke="#b93a22" stroke-width="3"/>
+    <text x="190" y="344">DOWN</text>
+    <ellipse cx="132" cy="270" rx="17" ry="32" fill="#fbf9f4" stroke="#b93a22" stroke-width="3"/>
+    <text x="132" y="270">L</text>
+    <ellipse cx="248" cy="270" rx="17" ry="32" fill="#fbf9f4" stroke="#b93a22" stroke-width="3"/>
+    <text x="248" y="270">R</text>
+  </g>
+  <text x="190" y="452" text-anchor="middle" font-size="11.5" fill="#6b6558">pads face the tongue · leads exit at the front</text>
+  <text x="190" y="470" text-anchor="middle" font-size="11.5" fill="#6b6558">flat press = L + R together</text>
+
+  <!-- ESP32 on expansion board -->
+  <text x="740" y="48" text-anchor="middle" font-size="13" fill="#4f4a3f" letter-spacing="1">ESP32 DEVKIT ON EXPANSION BOARD</text>
+  <rect x="622" y="70" width="236" height="340" rx="10" fill="#f2cf3a" stroke="#17150f" stroke-width="2"/>
+  <rect x="652" y="98" width="176" height="288" rx="6" fill="#1c1c1c"/>
+  <g fill="#fbf9f4">
+    <circle cx="668" cy="150" r="5"/><circle cx="668" cy="190" r="5"/><circle cx="668" cy="230" r="5"/><circle cx="668" cy="270" r="5"/>
+  </g>
+  <g font-size="11.5" fill="#fbf9f4">
+    <text x="682" y="154">GPIO4  T0  UP</text>
+    <text x="682" y="194">GPIO27 T7  DOWN</text>
+    <text x="682" y="234">GPIO33 T8  LEFT</text>
+    <text x="682" y="274">GPIO32 T9  RIGHT</text>
+  </g>
+  <rect x="700" y="306" width="80" height="44" rx="3" fill="#8f8f8f"/>
+  <text x="740" y="332" text-anchor="middle" font-size="10" fill="#1c1c1c">ESP32-WROOM</text>
+  <rect x="720" y="376" width="40" height="22" rx="3" fill="#bfbfbf"/>
+  <text x="740" y="430" text-anchor="middle" font-size="11.5" fill="#17150f">USB 5 V (battery source)</text>
+  <g stroke-width="4" stroke-linecap="round">
+    <path d="M640 150 L664 150" stroke="#d9442b"/>
+    <path d="M640 190 L664 190" stroke="#e2a21b"/>
+    <path d="M640 230 L664 230" stroke="#2f6b45"/>
+    <path d="M640 270 L664 270" stroke="#2c5fa8"/>
+  </g>
+
+  <!-- BLE out -->
+  <g transform="translate(884 210)" fill="none" stroke="#17150f" stroke-width="2">
+    <path d="M0 -20 A28 28 0 0 1 0 20"/>
+    <path d="M12 -34 A46 46 0 0 1 12 34"/>
+  </g>
+  <text x="900" y="276" text-anchor="middle" font-size="12" fill="#17150f">BLE</text>
+  <text x="900" y="292" text-anchor="middle" font-size="11" fill="#6b6558">HID</text>
+
+  <!-- Notes -->
+  <line x1="40" y1="496" x2="920" y2="496" stroke="#d5cdbb"/>
+  <g font-size="11.5" fill="#4f4a3f">
+    <text x="40" y="518">Touch pins need no extra parts. Keep leads short. Seal every pad under a thin, mouth-safe insulating layer.</text>
+    <text x="40" y="538">FSR option: FSR from 3V3 to ADC1 pins 32/33/34/35, 10 kΩ to GND; set SENSOR_MODE to SENSOR_FSR.</text>
+  </g>
+</svg>

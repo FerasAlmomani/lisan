@@ -1,0 +1,23 @@
+# Lisan (لسان)
+
+> Lisan is a tongue-controlled BLE assistive controller: a 3D-printed dental mouthpiece with four tongue-activated pads, wired to an ESP32 that a computer sees as a standard Bluetooth Low Energy mouse and keyboard. The prototype was designed and built by a student team (Feras Almomani, Abdullah Hussam Al Bukhari and team) during the INJAZ × MIT workshop in Amman, Jordan (2025). As a demo, Feras played and won a chess game on chess.com using only his mouth.
+
+Prototype designed and built by our team during the INJAZ × MIT workshop (2025); this repository is an open-source rebuild of the firmware and companion app. The original workshop firmware is not available. Lisan is not a medical device and has not been clinically tested.
+
+## Key facts
+
+- Programme: "Bridging Cultural Exchange through Education" by INJAZ and mySTARTUP, in partnership with MIT (MIT Arab World), the Makerspace, Destination Imagination and the U.S. Embassy in Jordan.
+- Dates and place: December 2024 to February 2025, Amman, Jordan, on-site.
+- Format: live classes by MIT professionals on IoT, AI and PCB design; a 10-day technical workshop designing wearable technology prototypes; a two-day entrepreneurship workshop.
+- Feras Almomani was accepted as one of the top Jordanian students. Certificate of Participation dated 1 March 2025.
+- Hardware: 3D-printed dental mouthpiece, four sensor leads, ESP32 dev board on an expansion board.
+- Interaction: press a pad to move (mouse) or send an arrow key; a flat press across both side pads is the action key (hold = click / Enter, double tap = right click / Enter or Escape, long press = switch mode). Modes: mouse, arrow keys, chess.
+
+## Links
+
+- [Project page](https://ferasalmomani.github.io/lisan/): story, how it works, photos, simulator, team, programme
+- [Companion app](https://ferasalmomani.github.io/lisan/app/): pad visualiser (Web Serial / Web Bluetooth), calibration wizard, gesture tester, chess and target trainers
+- [Source code](https://github.com/FerasAlmomani/lisan): ESP32 firmware (PlatformIO, NimBLE HID), web app, hardware docs. MIT licence.
+- [Feras Almomani, portfolio](https://ferasalmomani.github.io/portfolio/)
+- [Feras Almomani on GitHub](https://github.com/FerasAlmomani)
+- [Feras Almomani on LinkedIn](https://www.linkedin.com/in/feras-almomani)

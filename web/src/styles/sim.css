@@ -1,0 +1,319 @@
+/* Simulator, palate and chess board: shared by the landing page and the app. */
+
+.sim {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 28px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px;
+  outline: none;
+}
+
+.sim:focus-within {
+  border-color: var(--ink-3);
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sim-palate {
+  border-radius: 8px;
+  outline-offset: 4px;
+}
+
+.palate {
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+  display: block;
+  overflow: visible;
+}
+
+.palate .arch {
+  fill: none;
+  stroke: #3a362e;
+  stroke-width: 9;
+  stroke-linecap: butt;
+  stroke-dasharray: 10 2.5;
+}
+
+.palate .arch-inner {
+  fill: var(--paper-2);
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.pad {
+  cursor: pointer;
+  --lvl: 0;
+}
+
+.pad-hit {
+  fill: transparent;
+}
+
+.pad-ring {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.pad-fill {
+  fill: var(--accent);
+  opacity: calc(var(--lvl) * 0.85);
+}
+
+.pad.on .pad-label {
+  fill: #fff;
+}
+
+.pad.on .pad-ring {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.pad-label {
+  font: 600 9px var(--mono);
+  fill: var(--ink-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.sim-flat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.sim-flat span {
+  font: 12px var(--mono);
+  color: var(--ink-3);
+  border: 1px solid var(--rule);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.sim-flat:active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.sim-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sim-modes button {
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.sim-modes button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.sim-modes [aria-checked='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sim-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: 13px/1.7 var(--mono);
+  color: var(--ink-2);
+  min-height: 9em;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.sim-log li:first-child {
+  color: var(--ink);
+}
+
+.sim-log li::before {
+  content: '› ';
+  color: var(--accent);
+}
+
+.sim-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.sim-stage-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.sim-pointer {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: rgb(185 58 34 / 0.15);
+  pointer-events: none;
+  display: none;
+}
+
+.sim[data-mode='mouse'] .sim-pointer {
+  display: block;
+}
+
+.sim-pointer.click {
+  animation: ping 0.5s ease-out;
+}
+
+.sim-pointer.right {
+  border-style: dashed;
+}
+
+@keyframes ping {
+  from {
+    box-shadow: 0 0 0 0 rgb(185 58 34 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgb(185 58 34 / 0);
+  }
+}
+
+/* Chess */
+.chess {
+  display: grid;
+  gap: 14px;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--ink);
+}
+
+.sq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 4.6vw, 38px);
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', var(--serif);
+  color: #1a1611;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sq.light {
+  background: var(--sq-light);
+}
+
+.sq.dark {
+  background: var(--sq-dark);
+}
+
+.sq.white {
+  color: #fff;
+  -webkit-text-stroke: 1px #1a1611;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.2);
+}
+
+.sq.cursor::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 3px solid var(--accent);
+}
+
+.sq.picked {
+  background: #e8c35e;
+}
+
+.chess-meta p {
+  margin: 0;
+}
+
+.chess-title {
+  font: 13px var(--mono);
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chess-status {
+  min-height: 3.2em;
+  font-size: 15px;
+}
+
+.chess-status[data-tone='win'] {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.chess-status[data-tone='miss'] {
+  color: var(--accent);
+}
+
+.chess-next {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .sim {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .palate {
+    max-width: 220px;
+  }
+
+  .sim-log {
+    min-height: 5.5em;
+  }
+
+  .chess-board {
+    max-width: none;
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lisan companion app · pad visualiser, calibration and gesture tester</title>
+    <meta name="description" content="Companion web app for the Lisan tongue-controlled BLE controller: live pad visualiser over Web Serial or Web Bluetooth, calibration wizard, gesture tester, and a hardware-free simulator with chess and target trainers." />
+    <link rel="canonical" href="https://ferasalmomani.github.io/lisan/app/" />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Lisan companion app" />
+    <meta property="og:description" content="Visualise, calibrate and test a tongue-controlled BLE controller in the browser, with or without hardware." />
+    <meta property="og:image" content="https://ferasalmomani.github.io/lisan/og.jpg" />
+    <meta property="og:url" content="https://ferasalmomani.github.io/lisan/app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="app">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="app-head">
+      <a class="app-brand" href="../"><span class="ar" lang="ar">لسان</span> Lisan <span class="mono">companion</span></a>
+      <div class="app-conn">
+        <span class="app-status mono" id="status" aria-live="polite">Simulation</span>
+        <button class="btn ghost" id="btn-sim" type="button">Simulate</button>
+        <button class="btn ghost" id="btn-serial" type="button">USB (Web Serial)</button>
+        <button class="btn" id="btn-ble" type="button">Bluetooth</button>
+      </div>
+    </header>
+
+    <main id="main" class="app-main">
+      <section class="panel" id="live" aria-labelledby="live-h">
+        <h2 id="live-h"><span class="mono">01</span> Live pads</h2>
+        <p class="hint">Without hardware the pads are simulated. Focus the palate and use the arrow keys (Space is a flat press across both side pads), or press and hold the pads.</p>
+        <div class="live-grid">
+          <div class="live-palate" id="palate" tabindex="0" aria-label="Simulated mouthpiece. Arrow keys press pads, Space is a flat press."></div>
+          <div class="meters" id="meters"></div>
+        </div>
+        <div class="live-row">
+          <button type="button" class="sim-flat" id="flat" data-bits="12">Flat press <span>Space</span></button>
+          <div class="sim-modes" id="modes" role="radiogroup" aria-label="Mode"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="calibrate" aria-labelledby="cal-h">
+        <h2 id="cal-h"><span class="mono">02</span> Calibration wizard</h2>
+        <ol class="steps" id="cal-steps">
+          <li data-step="rest">Rest your tongue on the floor of the mouth. Don't touch any pad.</li>
+          <li data-step="press">Press each pad firmly when it lights up.</li>
+          <li data-step="done">Review the thresholds and apply them.</li>
+        </ol>
+        <p class="cal-prompt" id="cal-prompt" aria-live="polite">Ready when you are.</p>
+        <div class="cal-actions">
+          <button class="btn" id="cal-start" type="button">Start calibration</button>
+          <button class="btn ghost" id="cal-apply" type="button" disabled>Apply thresholds</button>
+        </div>
+        <table class="cal-table" id="cal-table">
+          <thead><tr><th>Pad</th><th>Baseline</th><th>Pressed</th><th>Suggested threshold</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel wide" id="tester" aria-labelledby="test-h">
+        <h2 id="test-h"><span class="mono">03</span> Gesture tester</h2>
+        <p class="hint">Gestures use the flat press. A single tap is ignored on purpose so speaking and swallowing do not click anything.</p>
+        <div class="tester-grid">
+        <div>
+        <div class="counters" id="counters"></div>
+        <ol class="sim-log" id="log" aria-live="polite" aria-label="Event log"></ol>
+        </div>
+        <details class="tuning" open>
+          <summary>Tune timings and speed</summary>
+          <div class="sliders" id="sliders"></div>
+          <pre class="cfg mono" id="cfg" aria-label="config.h values"></pre>
+        </details>
+        </div>
+      </section>
+
+      <section class="panel wide" id="trainers" aria-labelledby="train-h">
+        <h2 id="train-h"><span class="mono">04</span> Trainers</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" type="button" aria-selected="true" data-tab="chess">Chess, mate in one</button>
+          <button role="tab" type="button" aria-selected="false" data-tab="targets">Target selection</button>
+        </div>
+        <div class="tabpanel" data-panel="chess">
+          <p class="hint">Switches to chess mode: one square per press, hold = Enter, double tap = Escape.</p>
+          <div id="chess"></div>
+        </div>
+        <div class="tabpanel" data-panel="targets" hidden>
+          <p class="hint">Switches to mouse mode: glide onto the target and hold to click. Ten targets, timed.</p>
+          <div class="targets" id="targets">
+            <div class="target" id="target"></div>
+            <div class="sim-pointer" id="tpointer"></div>
+            <p class="targets-score mono" id="tscore">Hold a flat press to start.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="app-foot">
+      <p>Prototype designed and built by our team during the INJAZ × MIT workshop (2025); this repository is an open-source rebuild of the firmware and companion app. Not a medical device.</p>
+      <p><a href="../">Project page</a> · <a href="https://github.com/FerasAlmomani/lisan">Source on GitHub</a></p>
+    </footer>
+    <script type="module" src="../src/app.js"></script>
+  </body>
+</html>

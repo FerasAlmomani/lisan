@@ -1,0 +1,391 @@
+.app-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: rgb(243 239 230 / 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.app-brand {
+  font: 600 20px var(--serif);
+  text-decoration: none;
+}
+
+.app-brand .ar {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.app-brand .mono {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: 4px;
+}
+
+.app-conn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.app-status {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-right: 6px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  padding: 24px clamp(16px, 4vw, 40px) 40px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel.wide {
+  grid-column: 1 / -1;
+}
+
+.panel h2 {
+  font: 500 24px/1.2 var(--serif);
+  margin: 0 0 10px;
+}
+
+.panel h2 .mono {
+  font-size: 13px;
+  color: var(--accent);
+  vertical-align: 4px;
+  margin-right: 6px;
+}
+
+.hint {
+  color: var(--ink-3);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.live-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 20px;
+  align-items: center;
+  touch-action: none;
+}
+
+.live-palate {
+  border-radius: 8px;
+}
+
+.meters {
+  display: grid;
+  gap: 12px;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 48px 1fr 84px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.meter-name {
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.meter-bar {
+  position: relative;
+  height: 12px;
+  background: var(--paper-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-3);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.meter.on .meter-fill {
+  background: var(--accent);
+}
+
+.meter-thr {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: var(--thr, 62%);
+  width: 2px;
+  background: var(--ink);
+}
+
+.meter-val {
+  text-align: right;
+  color: var(--ink-3);
+}
+
+.live-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+  margin-top: 18px;
+  touch-action: none;
+}
+
+.pad.prompt .pad-ring {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+
+.steps {
+  margin: 0 0 12px;
+  padding-left: 1.3em;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.steps li.current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cal-prompt {
+  font: 500 19px/1.4 var(--serif);
+  min-height: 2.8em;
+  margin: 0 0 12px;
+}
+
+.cal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cal-table th,
+.cal-table td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cal-table th {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.cal-table tr.weak td {
+  color: var(--accent);
+}
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+}
+
+.counter + .counter {
+  border-left: 1px solid var(--rule);
+}
+
+.counter-n {
+  font: 500 30px/1 var(--serif);
+}
+
+.counter-k {
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.tester-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 28px;
+}
+
+.tuning {
+  margin: 0;
+}
+
+.tuning summary {
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.sliders {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 150px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.slider input {
+  accent-color: var(--accent);
+  width: 100%;
+}
+
+.cfg {
+  background: var(--ink);
+  color: #efe9dc;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tabs [aria-selected='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tabpanel .chess {
+  grid-template-columns: minmax(0, 440px) minmax(200px, 1fr);
+  align-items: start;
+}
+
+.targets {
+  position: relative;
+  height: 360px;
+  background: repeating-linear-gradient(0deg, transparent 0 39px, var(--rule) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, var(--rule) 39px 40px), var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.targets .sim-pointer {
+  display: block;
+}
+
+.target {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0 6px, var(--card) 6px 13px, var(--accent) 13px 17px, var(--card) 17px);
+  border: 2px solid var(--accent);
+}
+
+.target[hidden] {
+  display: none;
+}
+
+.targets-score {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  margin: 0;
+  font-size: 13px;
+  background: var(--card);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.app-foot {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 40px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .live-grid,
+  .live-row,
+  .tabpanel .chess {
+    grid-template-columns: 1fr;
+  }
+
+  .live-palate {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .counters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .counter:nth-child(3) {
+    border-left: 0;
+  }
+
+  .counter:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .slider {
+    grid-template-columns: 1fr 44px;
+  }
+
+  .slider span {
+    grid-column: 1 / -1;
+  }
+}
